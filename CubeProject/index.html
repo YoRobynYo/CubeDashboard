@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Project~~Build</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- Glass Panel & Buttons -->
+  <div class="glass-container">
+    <div class="control-panel">
+      <h3 class="panel-title">Button Controls</h3>
+
+      <!-- Modified: Cube selector row (uses existing classes) -->
+      <div class="cube-selector-row">
+        <h4 class="panel-subtitle">Cube</h4>
+        <div class="cube-selector">
+          <button class="cube-btn" data-screen="1">1</button>
+          <button class="cube-btn" data-screen="2">2</button>
+        </div>
+      </div>
+
+      <div class="rotation-controls">
+        <button class="rotate-btn">← Left</button>
+        <button class="rotate-btn">Right →</button>
+      </div>
+
+      <div class="rotation-controls">
+        <button class="rotate-btn">↑ Up</button>
+        <button class="rotate-btn">Down ↓</button>
+      </div>
+
+      <div class="action-controls">
+        <button class="action-btn" id="apply-btn">Reset</button>
+        <button class="action-btn" id="ai-btn">A~~I</button>
+      </div>
+    </div>
+  </div>
+  <!-- end -->
+
+  <!-- FIRST CUBE -->
+  <div class="cubeContainer">
+    <div class="cube3D">
+      <!-- Front -->
+      <div class="cube-side front-side">
+        <div class="face" data-face="front-1">F1</div>
+        <div class="face" data-face="front-2"></div>
+        <div class="face" data-face="front-3"></div>
+        <div class="face" data-face="front-4"></div>
+      </div>
+      <!-- Back -->
+      <div class="cube-side back-side">
+        <div class="face" data-face="back-1">B1</div>
+        <div class="face" data-face="back-2"></div>
+        <div class="face" data-face="back-3"></div>
+        <div class="face" data-face="back-4"></div>
+      </div>
+      <!-- Right -->
+      <div class="cube-side right-side">
+        <div class="face" data-face="right-1">R1</div>
+        <div class="face" data-face="right-2"></div>
+        <div class="face" data-face="right-3"></div>
+        <div class="face" data-face="right-4"></div>
+      </div>
+      <!-- Left -->
+      <div class="cube-side left-side">
+        <div class="face" data-face="left-1">L1</div>
+        <div class="face" data-face="left-2"></div>
+        <div class="face" data-face="left-3"></div>
+        <div class="face" data-face="left-4"></div>
+      </div>
+      <!-- Top -->
+      <div class="cube-side top-side">
+        <div class="face" data-face="top-1">T1</div>
+        <div class="face" data-face="top-2"></div>
+        <div class="face" data-face="top-3"></div>
+        <div class="face" data-face="top-4"></div>
+      </div>
+      <!-- Bottom -->
+      <div class="cube-side bottom-side">
+        <div class="face" data-face="bottom-1">B1</div>
+        <div class="face" data-face="bottom-2"></div>
+        <div class="face" data-face="bottom-3"></div>
+        <div class="face" data-face="bottom-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECOND CUBE -->
+  <div class="cubeContainer">
+    <div class="cube3D">
+      <!-- Front -->
+      <div class="cube-side front-side">
+        <div class="face" data-face="front2-1">F1</div>
+        <div class="face" data-face="front2-2"></div>
+        <div class="face" data-face="front2-3"></div>
+        <div class="face" data-face="front2-4"></div>
+      </div>
+      <!-- Back -->
+      <div class="cube-side back-side">
+        <div class="face" data-face="back2-1">B1</div>
+        <div class="face" data-face="back2-2"></div>
+        <div class="face" data-face="back2-3"></div>
+        <div class="face" data-face="back2-4"></div>
+      </div>
+      <!-- Right -->
+      <div class="cube-side right-side">
+        <div class="face" data-face="right2-1">R1</div>
+        <div class="face" data-face="right2-2"></div>
+        <div class="face" data-face="right2-3"></div>
+        <div class="face" data-face="right2-4"></div>
+      </div>
+      <!-- Left -->
+      <div class="cube-side left-side">
+        <div class="face" data-face="left2-1">L1</div>
+        <div class="face" data-face="left2-2"></div>
+        <div class="face" data-face="left2-3"></div>
+        <div class="face" data-face="left2-4"></div>
+      </div>
+      <!-- Top -->
+      <div class="cube-side top-side">
+        <div class="face" data-face="top2-1">T1</div>
+        <div class="face" data-face="top2-2"></div>
+        <div class="face" data-face="top2-3"></div>
+        <div class="face" data-face="top2-4"></div>
+      </div>
+      <!-- Bottom -->
+      <div class="cube-side bottom-side">
+        <div class="face" data-face="bottom2-1">B1</div>
+        <div class="face" data-face="bottom2-2"></div>
+        <div class="face" data-face="bottom2-3"></div>
+        <div class="face" data-face="bottom2-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="components/js/face-interaction.js"></script>
+  <script src="js/cube.js"></script>
+  <script src="js/cube-rotation.js"></script>
+  <script src="js/drag.js"></script>
+</body>
+
+</html>

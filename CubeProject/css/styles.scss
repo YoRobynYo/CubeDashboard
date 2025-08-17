@@ -1,0 +1,171 @@
+@import url('../components/buttons.css');
+
+/* ===== BASE STYLES ===== */
+body {
+  background-image: url('../Assets/images/background-1.png');
+  background-size: cover; // or contain, 100% 100%, etc.
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  gap: 100px;
+}
+
+/* ===== CUBE CONTAINER ===== */
+.cubeContainer {
+  perspective: 1000px;
+}
+
+/* ===== CUBE STRUCTURE ===== */
+.cube3D {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(20deg);
+  transition: transform 0.5s;
+}
+
+.cube3D:hover {
+  transform: rotateX(-20deg) rotateY(200deg);
+}
+
+/* ===== CUBE SIDES ===== */
+.cube-side {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  grid-template-columns: 60px 60px;
+  grid-template-rows: 60px 60px;
+}
+
+/* ===== INDIVIDUAL FACES ===== */
+.face {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  border: 1px solid #fff;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.face:hover {
+  opacity: 0.7;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+/* ===== SIDE POSITIONING ===== */
+.front-side {
+  transform: rotateY(0deg) translateZ(60px);
+}
+
+.back-side {
+  transform: rotateY(180deg) translateZ(60px);
+}
+
+.right-side {
+  transform: rotateY(90deg) translateZ(60px);
+}
+
+.left-side {
+  transform: rotateY(-90deg) translateZ(60px);
+}
+
+.top-side {
+  transform: rotateX(90deg) translateZ(60px);
+}
+
+.bottom-side {
+  transform: rotateX(-90deg) translateZ(60px);
+}
+
+/* ===== SIDE COLORS ===== */
+.front-side .face {
+  background: rgba(0, 150, 200, 0.8);
+}
+
+.back-side .face {
+  background: rgba(200, 50, 50, 0.8);
+}
+
+.right-side .face {
+  background: rgba(200, 200, 50, 0.8);
+}
+
+.left-side .face {
+  background: rgba(50, 200, 50, 0.8);
+}
+
+.top-side .face {
+  background: rgba(150, 50, 200, 0.8);
+}
+
+.bottom-side .face {
+  background: rgba(200, 150, 50, 0.8);
+}
+
+/* ===== FACE HIGHLIGHT SYSTEM ===== */
+.face {
+  &[data-face] {
+    transition: outline 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &.highlighted {
+    outline: 2px solid #00FFF7;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 10px rgba(0, 255, 247, 0.3);
+    z-index: 1;
+    /* Ensures visibility during rotations */
+  }
+}
+
+/* Disable hover rotations (if needed) */
+.cube3D {
+  &:hover {
+    transform: rotateX(-20deg) rotateY(20deg);
+    /* Locks default rotation */
+  }
+}
+
+.cube3D:hover {
+  transform: rotateX(-20deg) rotateY(20deg) !important;
+  background: red !important;
+  /* Visual debug */
+}
+
+/* Visual drag cue */
+.cube3D.dragging {
+  cursor: grabbing;
+  transition: transform 0.1s ease-out; // Snappy rotation
+}
+
+/* Specific styles for Button 1 */
+.cube-btn[data-screen="1"] {
+  background: linear-gradient(145deg, rgba(0, 123, 255, 0.2), rgba(0, 123, 255, 0.05));
+  border: 1px solid rgba(0, 123, 255, 0.5);
+  color: #a0caff;
+}
+
+.cube-btn[data-screen="1"]:hover {
+  background: linear-gradient(145deg, rgba(0, 123, 255, 0.3), rgba(0, 123, 255, 0.1));
+}
+
+/* Specific styles for Button 2 */
+.cube-btn[data-screen="2"] {
+  background: linear-gradient(145deg, rgba(255, 99, 71, 0.2), rgba(255, 99, 71, 0.05));
+  border: 1px solid rgba(255, 99, 71, 0.5);
+  color: #ffc0b3;
+}
+
+.cube-btn[data-screen="2"]:hover {
+  background: linear-gradient(145deg, rgba(255, 99, 71, 0.3), rgba(255, 99, 71, 0.1));
+}
